@@ -101,4 +101,4 @@ grouping and analyzing ICD-10-CM data:
 :warning: Analyses spanning the ICD-9-CM / ICD-10-CM transition that
 occurred in 2015 must account for the change in the coding system.
 
-– *Updated September 28, 2026 (rads.data v1.0.23)*
+– *Updated December 10, 2026 (rads.data v1.0.30)*

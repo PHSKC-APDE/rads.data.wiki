@@ -154,15 +154,28 @@ grouping and analyzing ICD-10 mortality data:
   ICD-10 codes to standard leading-cause-of-death groupings.
 - **`icd_nchs130causes`**: NCHS’ 130 Selected Causes of Infant Death,
   the infant-mortality analog of the 113 causes list.
+- **`icd_nchs52rankable`**: NCHS’ 52 rankable causes of death, i.e., the
+  causes the CDC designates as eligible to be ranked as leading causes
+  of death. They are related to, but **not** a strict subset of, the 113
+  causes: many combine several of the 113 causes (e.g., malignant
+  neoplasms) and two (*C. difficile* enterocolitis and COVID-19) are
+  carved out of them. The CDC does not assign numbers to these causes,
+  so the table has no cause id. `icd_nchs52rankable_raw` has one row per
+  cause and adds two APDE columns: `alias`, a shorter public-facing name
+  for each cause (e.g., “Cancer” for “Malignant neoplasms”), and
+  `cause_category`, a high-level grouping (‘Chronic disease’,
+  ‘Infectious disease’, ‘Injury/violence’, or ‘Other’).
 - **`icd_other_causes_of_death`**: ICD-10 definitions for additional
   causes of death of analytic interest that aren’t part of the CDC
-  113/130 lists.
+  113/130 lists. `icd_other_causes_of_death_display` has the same
+  information with one row per cause.
 - **`icd10_multicause`**: Definitions for causes (like opioid-related
   mortality) that require looking at both the underlying **and**
   contributing cause codes together.
 - **`icd10_death_injury_matrix`**: Injury mechanism/intent combinations
   (ICE: International Collaborative Effort on Injury Statistics) for
-  classifying injury deaths.
+  classifying injury deaths. `icd10_death_injury_matrix_display` has the
+  same information with one row per mechanism and intent.
 
 ## How can I learn more about ICD-10 coding?
 
@@ -174,4 +187,4 @@ detailed information regarding the coding process and standards.
 Matrices](https://www.cdc.gov/nchs/injury/injury_matrices.htm) provides
 more information about injury codes.
 
-– *Updated September 28, 2026 (rads.data v1.0.23)*
+– *Updated December 10, 2026 (rads.data v1.0.30)*
